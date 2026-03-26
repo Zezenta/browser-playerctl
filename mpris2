@@ -448,11 +448,9 @@ def main():
             conn = Gio.DBusConnection.new_for_address_sync(addr, connflags)
             conn.set_exit_on_close(True)
 
-            name = "org.mpris.MediaPlayer2.chrome"
-            if players:
-                # if we are exposing more than one player we need to give them
-                # unique names
-                name += ".tab%d" % tabid
+            # Always include the tabId in the name to avoid a generic "chrome" instance
+            # which can conflict with the browser's built-in MPRIS.
+            name = "org.mpris.MediaPlayer2.chrome.tab%d" % tabid
 
             player = TabPlayer(conn, name, tabid, msg["source"])
             players[tabid] = player
