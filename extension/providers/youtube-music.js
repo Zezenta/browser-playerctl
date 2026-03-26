@@ -24,8 +24,13 @@ class YoutubeMusic extends MprisBase {
         // Not supported 
     }
 
-    setVolume(callback) {
-        
+    setVolume(callback, value) {
+        const video = document.querySelector('video');
+        if (video) {
+            video.volume = value;
+        }
+        callback()
+        this.update()
     }
 
     setShuffle(callback, value) {
@@ -85,11 +90,32 @@ class YoutubeMusic extends MprisBase {
         this.update()
     }
 
+    seek(callback, offset) {
+        console.log('YoutubeMusic', 'seek', arguments)
+        const video = document.querySelector('video');
+        if (video) {
+            video.currentTime += offset / 1e6;
+        }
+        callback()
+        this.update()
+    }
+
+    setPosition(callback, trackId, position) {
+        console.log('YoutubeMusic', 'setPosition', arguments)
+        const video = document.querySelector('video');
+        if (video) {
+            video.currentTime = position / 1e6;
+        }
+        callback()
+        this.update()
+    }
+
     update(callback) {
         const video = document.querySelector('video');
         if (!video) return;
 
         this.media.PlaybackStatus = video.paused ? 'Paused' : 'Playing';
+        this.media.Volume = video.volume;
         
         const playerBar = $('ytmusic-player-bar');
         if (!playerBar.length) return;
